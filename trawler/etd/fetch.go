@@ -35,7 +35,7 @@ func isPermanent(err error) bool {
 }
 
 // Checksums is what the metadata side needs from a PDF: enough to look it up
-// and to describe it as a fatcat file, without keeping its bytes.
+// and to describe it as a fatcat file.
 type Checksums struct {
 	Size   int
 	Sha1   string
@@ -49,7 +49,9 @@ type Checksums struct {
 
 // Fetcher gets PDFs out of wayback.
 type Fetcher interface {
-	Checksums(ctx context.Context, fetchURL string) (Checksums, error)
+	// Checksums downloads a PDF, copying its bytes to w as they are hashed.
+	// On error, w may hold part of the body.
+	Checksums(ctx context.Context, fetchURL string, w io.Writer) (Checksums, error)
 	Bytes(ctx context.Context, fetchURL string) ([]byte, error)
 }
 
@@ -118,7 +120,7 @@ func (f *waybackFetcher) get(ctx context.Context, url string) (*http.Response, c
 // byte 0, but real-world PDFs often carry some junk first.
 const pdfMagicWindow = 1024
 
-func (f *waybackFetcher) Checksums(ctx context.Context, fetchURL string) (Checksums, error) {
+func (f *waybackFetcher) Checksums(ctx context.Context, fetchURL string, w io.Writer) (Checksums, error) {
 	resp, cancel, err := f.get(ctx, fetchURL)
 	if err != nil {
 		return Checksums{}, err
@@ -133,7 +135,7 @@ func (f *waybackFetcher) Checksums(ctx context.Context, fetchURL string) (Checks
 	}
 
 	h1, h256, h5 := sha1.New(), sha256.New(), md5.New()
-	n, err := io.Copy(io.MultiWriter(h1, h256, h5), io.LimitReader(br, f.maxBytes+1))
+	n, err := io.Copy(io.MultiWriter(h1, h256, h5, w), io.LimitReader(br, f.maxBytes+1))
 	if err != nil {
 		return Checksums{}, fmt.Errorf("reading %s: %w", fetchURL, err)
 	}

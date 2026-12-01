@@ -4,7 +4,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
+	"os"
 	"slices"
+	"strings"
 	"sync"
 	"testing"
 
@@ -159,7 +162,7 @@ type fakeFetcher struct {
 	fetched []string
 }
 
-func (f *fakeFetcher) Checksums(_ context.Context, u string) (Checksums, error) {
+func (f *fakeFetcher) Checksums(_ context.Context, u string, w io.Writer) (Checksums, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.fetched = append(f.fetched, u)
@@ -170,7 +173,66 @@ func (f *fakeFetcher) Checksums(_ context.Context, u string) (Checksums, error) 
 	if !ok {
 		return Checksums{}, &PermanentFetchError{Reason: "wayback returned 404"}
 	}
+	if _, err := w.Write(fakePDF(c)); err != nil {
+		return Checksums{}, err
+	}
 	return c, nil
+}
+
+// fakePDF is the body the fake fetcher serves for c: c.Size bytes naming its sha1.
+func fakePDF(c Checksums) []byte {
+	return []byte(fmt.Sprintf("%-*s", c.Size, "%PDF-"+c.Sha1))[:c.Size]
+}
+
+// fakeBlobs is an in-memory BlobStore.
+type fakeBlobs struct {
+	mu   sync.Mutex
+	m    map[string][]byte
+	puts []string
+	err  error
+}
+
+func newFakeBlobs() *fakeBlobs { return &fakeBlobs{m: map[string][]byte{}} }
+
+func (b *fakeBlobs) Put(_ context.Context, sha1hex string, r io.Reader, size int64) error {
+	if b.err != nil {
+		return b.err
+	}
+	bs, err := io.ReadAll(r)
+	if err != nil {
+		return err
+	}
+	if int64(len(bs)) != size {
+		return fmt.Errorf("put %d bytes, said %d", len(bs), size)
+	}
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.m[sha1hex] = bs
+	b.puts = append(b.puts, sha1hex)
+	return nil
+}
+
+func (b *fakeBlobs) Has(_ context.Context, sha1hex string) (bool, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.err != nil {
+		return false, b.err
+	}
+	_, ok := b.m[sha1hex]
+	return ok, nil
+}
+
+func (b *fakeBlobs) Get(_ context.Context, sha1hex string) ([]byte, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.err != nil {
+		return nil, b.err
+	}
+	bs, ok := b.m[sha1hex]
+	if !ok {
+		return nil, errBlobMissing
+	}
+	return bs, nil
 }
 func (f *fakeFetcher) Bytes(_ context.Context, u string) ([]byte, error) {
 	return []byte("%PDF-1.4 " + u), nil
@@ -239,12 +301,58 @@ func TestProcessLine_IDMatchFillsBlanksAndSkipsKnownCapture(t *testing.T) {
 	assert.Equal(t, []string{fl.ID.String()}, res.Job.FileIDs)
 }
 
+// A capture fatcat already has costs no fetch only if the blob store has its
+// PDF too; otherwise the metadata stage fetches and stores it, so the index
+// stage does not have to go to wayback.
+func TestProcessLine_KnownCaptureIsStoredIfMissing(t *testing.T) {
+	recs, _ := sampleRecords(t)
+	rec := recs[0]
+	sha := strings.Repeat("a", 40)
+	for _, tc := range []struct {
+		name      string
+		stored    bool
+		wantFetch bool
+	}{
+		{"missing from store", false, true},
+		{"already stored", true, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			fc := newFakeFatcat()
+			rel := fc.addRelease(fatcat2.Release{Title: rec.Title, ExternalIDs: []fatcat2.ExternalID{{Type: "hdl", Value: "10554/1457"}}})
+			fl := fc.addFile(fatcat2.File{Sha1: sha, Releases: []fatcat2.Release{rel},
+				URLs: []fatcat2.FileURL{{Rel: "webarchive", URL: rec.Fulltext[0].WaybackURL}}})
+			fe := &fakeFetcher{pdfs: map[string]Checksums{rec.Fulltext[0].FetchURL: sums(sha, rec.Fulltext[0].WaybackURL)}}
+			blobs := newFakeBlobs()
+			if tc.stored {
+				blobs.m[sha] = []byte("pdf")
+			}
+			d := testDeps(fc, fe)
+			d.Blobs, d.SpoolDir = blobs, t.TempDir()
+
+			res, err := processLine(context.Background(), d, "h0", rec)
+			require.NoError(t, err)
+			assert.Equal(t, StatusMatchID, res.Outcome.Status)
+			assert.Equal(t, []string{fl.ID.String()}, res.Job.FileIDs)
+			assert.Equal(t, sha, res.Job.BestSha1)
+			assert.NotContains(t, fc.writes, "update file", "already linked: no file write")
+			if tc.wantFetch {
+				assert.Equal(t, []string{rec.Fulltext[0].FetchURL}, fe.fetched)
+				assert.Equal(t, []string{sha}, blobs.puts)
+			} else {
+				assert.Empty(t, fe.fetched)
+				assert.Empty(t, blobs.puts)
+			}
+		})
+	}
+}
+
 func TestProcessLine_IDMatchLinksExistingFileAndAddsURL(t *testing.T) {
 	recs, _ := sampleRecords(t)
 	rec := recs[0]
 	fc := newFakeFatcat()
 	rel := fc.addRelease(fatcat2.Release{Title: "x", ExternalIDs: []fatcat2.ExternalID{{Type: "doi", Value: "10.11144/javeriana.10554.1457"}}})
-	other := fc.addRelease(fatcat2.Release{Title: "some preprint"})
+	// The same work under another release (a preprint, say): titles agree.
+	other := fc.addRelease(fatcat2.Release{Title: rec.Title})
 	fl := fc.addFile(fatcat2.File{Sha1: "aaa", Releases: []fatcat2.Release{other},
 		URLs: []fatcat2.FileURL{{Rel: "web", URL: "http://example.org/a.pdf"}}})
 	fe := &fakeFetcher{pdfs: map[string]Checksums{rec.Fulltext[0].FetchURL: sums("aaa", rec.Fulltext[0].WaybackURL)}}
@@ -258,6 +366,44 @@ func TestProcessLine_IDMatchLinksExistingFileAndAddsURL(t *testing.T) {
 	assert.ElementsMatch(t, []uuid.UUID{other.ID, rel.ID}, []uuid.UUID{got.Releases[0].ID, got.Releases[1].ID})
 	assert.Contains(t, got.URLs, fatcat2.FileURL{FileID: fl.ID, Rel: "webarchive", URL: rec.Fulltext[0].WaybackURL})
 	assert.Contains(t, got.URLs, fatcat2.FileURL{Rel: "web", URL: "http://example.org/a.pdf"})
+}
+
+// Two USP records whose links served the same PDF: the second matched its own
+// release by DOI and used to be linked to the first one's file regardless.
+func TestProcessLine_IDMatchDoesNotLinkAnotherWorksFile(t *testing.T) {
+	recs, _ := sampleRecords(t)
+	rec := recs[0]
+	fc := newFakeFatcat()
+	fc.addRelease(fatcat2.Release{Title: rec.Title, ExternalIDs: []fatcat2.ExternalID{{Type: "doi", Value: "10.11144/javeriana.10554.1457"}}})
+	other := fc.addRelease(fatcat2.Release{Title: "A Completely Different Dissertation About Fish"})
+	fl := fc.addFile(fatcat2.File{Sha1: "aaa", Releases: []fatcat2.Release{other}})
+	fe := &fakeFetcher{pdfs: map[string]Checksums{rec.Fulltext[0].FetchURL: sums("aaa", rec.Fulltext[0].WaybackURL)}}
+
+	res, err := processLine(context.Background(), testDeps(fc, fe), "h0", rec)
+	require.NoError(t, err)
+	assert.Equal(t, LineSkipped, res.State)
+	assert.Equal(t, StatusMismatch, res.Outcome.Status)
+	assert.Nil(t, res.Job)
+	assert.Empty(t, fc.writes, "not even the release's blanks are filled")
+	assert.Contains(t, res.Outcome.Detail, other.ID.String())
+	assert.Equal(t, []fatcat2.Release{other}, fc.files[fl.ID].Releases)
+}
+
+// A file already on the matched release is left alone even if it is also on
+// a release with another title: that link predates this line.
+func TestProcessLine_IDMatchKeepsFileAlreadyOnRelease(t *testing.T) {
+	recs, _ := sampleRecords(t)
+	rec := recs[0]
+	fc := newFakeFatcat()
+	rel := fc.addRelease(fatcat2.Release{Title: rec.Title, ExternalIDs: []fatcat2.ExternalID{{Type: "doi", Value: "10.11144/javeriana.10554.1457"}}})
+	other := fc.addRelease(fatcat2.Release{Title: "A Completely Different Dissertation About Fish"})
+	fl := fc.addFile(fatcat2.File{Sha1: "aaa", Releases: []fatcat2.Release{rel, other}})
+	fe := &fakeFetcher{pdfs: map[string]Checksums{rec.Fulltext[0].FetchURL: sums("aaa", rec.Fulltext[0].WaybackURL)}}
+
+	res, err := processLine(context.Background(), testDeps(fc, fe), "h0", rec)
+	require.NoError(t, err)
+	assert.Equal(t, StatusMatchID, res.Outcome.Status)
+	assert.Equal(t, []string{fl.ID.String()}, res.Job.FileIDs)
 }
 
 func TestProcessLine_Sha1MatchWithAgreeingTitle(t *testing.T) {
@@ -391,4 +537,50 @@ func TestProcessLine_DryRunWritesNothing(t *testing.T) {
 	assert.Equal(t, StatusCreated, res.Outcome.Status)
 	assert.Empty(t, fc.writes)
 	assert.Empty(t, fc.releases)
+}
+
+// Every distinct PDF a line downloads lands in the blob store once, and the
+// index job names the best one's sha1 so the index stage can read it back.
+func TestProcessLine_StoresEachDistinctPDFOnce(t *testing.T) {
+	recs, _ := sampleRecords(t)
+	rec := recs[2]
+	require.Len(t, rec.Fulltext, 3)
+	fe := &fakeFetcher{pdfs: map[string]Checksums{}}
+	for i, f := range rec.Fulltext {
+		sha := "same"
+		if i == 2 {
+			sha = "other"
+		}
+		fe.pdfs[f.FetchURL] = sums(sha, fmt.Sprintf("https://web.archive.org/web/2020010100000%d/x", i))
+	}
+	d := testDeps(newFakeFatcat(), fe)
+	blobs := newFakeBlobs()
+	d.Blobs, d.SpoolDir = blobs, t.TempDir()
+
+	res, err := processLine(context.Background(), d, "h2", rec)
+	require.NoError(t, err)
+	assert.ElementsMatch(t, []string{"same", "other"}, blobs.puts, "a PDF seen twice in a line is stored once")
+	assert.Equal(t, fakePDF(fe.pdfs[rec.Fulltext[0].FetchURL]), blobs.m["same"])
+	require.NotNil(t, res.Job)
+	assert.Contains(t, []string{"same", "other"}, res.Job.BestSha1)
+
+	left, err := os.ReadDir(d.SpoolDir)
+	require.NoError(t, err)
+	assert.Empty(t, left, "spool files are removed")
+}
+
+// A store that will not take the PDF fails the line (to be retried), rather
+// than queueing an index job that would have to go back to wayback.
+func TestProcessLine_StoreFailureIsAnError(t *testing.T) {
+	recs, _ := sampleRecords(t)
+	rec := recs[0]
+	fc := newFakeFatcat()
+	d := testDeps(fc, &fakeFetcher{pdfs: map[string]Checksums{rec.Fulltext[0].FetchURL: sums("aaa", "")}})
+	blobs := newFakeBlobs()
+	blobs.err = errors.New("seaweed down")
+	d.Blobs, d.SpoolDir = blobs, t.TempDir()
+
+	_, err := processLine(context.Background(), d, "h0", rec)
+	assert.ErrorContains(t, err, "seaweed down")
+	assert.Empty(t, fc.writes, "nothing written to fatcat before the PDF is safe")
 }

@@ -1,10 +1,14 @@
 package etd
 
 import (
+	"bytes"
 	"context"
+	"crypto/sha1"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"strings"
 	"time"
@@ -30,7 +34,9 @@ type pdfProcessor interface {
 }
 
 type esIndexer struct {
-	http      *http.Client
+	http  *http.Client
+	blobs BlobStore
+	// fetch is the fallback for a PDF the blob store lacks.
 	fetch     Fetcher
 	processor pdfProcessor
 	// busyBackoff is the wait before each retry of a GROBID 503; its length
@@ -89,23 +95,53 @@ func (x esIndexer) Index(ctx context.Context, job IndexJob) (string, error) {
 	return strings.Join(append(notes, note), "; "), nil
 }
 
+// pdfBytes gets the job's PDF from the blob store, where the metadata stage
+// put it, or else from wayback, storing it for next time. It also says which.
+func (x esIndexer) pdfBytes(ctx context.Context, job IndexJob) ([]byte, string, error) {
+	if x.blobs != nil && job.BestSha1 != "" {
+		bs, err := x.blobs.Get(ctx, job.BestSha1)
+		if err == nil {
+			return bs, "seaweed", nil
+		}
+		if !errors.Is(err, errBlobMissing) {
+			return nil, "", fmt.Errorf("read pdf %s: %w", job.BestSha1, err)
+		}
+	}
+	bs, err := x.fetch.Bytes(ctx, job.BestFetchURL)
+	if err != nil {
+		if isPermanent(err) {
+			return nil, "", err
+		}
+		return nil, "", fmt.Errorf("refetch %s: %w", job.BestFetchURL, err)
+	}
+	if x.blobs != nil {
+		// Keyed by what came back, which for an inexact capture need not be
+		// the sha1 the job was queued with.
+		sum := sha1.Sum(bs)
+		if err := x.blobs.Put(ctx, hex.EncodeToString(sum[:]), bytes.NewReader(bs), int64(len(bs))); err != nil {
+			slog.Warn("could not store refetched pdf", "url", job.BestFetchURL, "err", err)
+		}
+	}
+	return bs, "wayback", nil
+}
+
 func (x esIndexer) indexFulltext(ctx context.Context, rid uuid.UUID, job IndexJob) (string, error) {
 	fid, err := uuid.Parse(job.BestFileID)
 	if err != nil {
 		return "", fmt.Errorf("bad file id %q: %w", job.BestFileID, err)
 	}
 
-	bs, err := x.fetch.Bytes(ctx, job.BestFetchURL)
+	bs, from, err := x.pdfBytes(ctx, job)
 	if isPermanent(err) {
 		return "no fulltext doc: pdf unavailable: " + err.Error(), nil
 	}
 	if err != nil {
-		return "", fmt.Errorf("refetch %s: %w", job.BestFetchURL, err)
+		return "", err
 	}
 
 	start := time.Now()
 	content, err := x.processWhenFree(ctx, bs)
-	took := fmt.Sprintf("pdf %d bytes, processing %s", len(bs), time.Since(start).Round(time.Second))
+	took := fmt.Sprintf("pdf %d bytes from %s, processing %s", len(bs), from, time.Since(start).Round(time.Second))
 	if err != nil {
 		return "", fmt.Errorf("pdf processing for file %s (%s): %w", fid, took, err)
 	}

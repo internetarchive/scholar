@@ -13,6 +13,7 @@ import (
 	"io"
 	"log/slog"
 	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -35,6 +36,9 @@ type Config struct {
 
 	StateDB string
 	LogDir  string
+	// SpoolDir holds each PDF while it is hashed and stored. Empty means a
+	// "spool" directory next to the state DB.
+	SpoolDir string
 
 	DryRun    bool
 	IndexOnly bool
@@ -129,6 +133,28 @@ func Run(ctx context.Context, cfg Config) error {
 	fetcher := newWaybackFetcher(cfg.MaxPDFBytes)
 	c := &counters{}
 
+	// A dry run downloads to hash and stores nothing.
+	var blobs BlobStore
+	spool := cfg.SpoolDir
+	if !cfg.DryRun {
+		sb, err := newSeaweedBlobs(cfg.MaxPDFBytes)
+		if err != nil {
+			return err
+		}
+		blobs = sb
+		if spool == "" {
+			spool = filepath.Join(filepath.Dir(cfg.StateDB), "spool")
+		}
+		if err := os.MkdirAll(spool, 0o755); err != nil {
+			return fmt.Errorf("could not make spool dir: %w", err)
+		}
+		// Downloads a killed run left behind; nothing else uses the pattern.
+		stale, _ := filepath.Glob(filepath.Join(spool, "etd-*.pdf"))
+		for _, f := range stale {
+			os.Remove(f)
+		}
+	}
+
 	ctx, cancel := context.WithCancelCause(ctx)
 	defer cancel(nil)
 
@@ -150,6 +176,8 @@ func Run(ctx context.Context, cfg Config) error {
 			Source:    cfg.Source,
 			Threshold: cfg.Threshold,
 			DryRun:    cfg.DryRun,
+			Blobs:     blobs,
+			SpoolDir:  spool,
 			Locks:     newKeyedLocks(),
 		}
 		wg.Add(1)
@@ -167,7 +195,7 @@ func Run(ctx context.Context, cfg Config) error {
 		if err != nil {
 			return fmt.Errorf("could not build pdf processor: %w", err)
 		}
-		ix := esIndexer{http: httpclient.Shared(), fetch: fetcher, processor: processor, busyBackoff: defaultBusyBackoff}
+		ix := esIndexer{http: httpclient.Shared(), blobs: blobs, fetch: fetcher, processor: processor, busyBackoff: defaultBusyBackoff}
 		wg.Add(1)
 		go func() {
 			defer wg.Done()

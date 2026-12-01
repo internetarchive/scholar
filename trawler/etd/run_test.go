@@ -3,6 +3,7 @@ package etd
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"errors"
 	"os"
 	"path/filepath"
@@ -33,7 +34,7 @@ func TestStateDB_Lifecycle(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "", st)
 
-	job := IndexJob{LineHash: "h1", ReleaseID: "r", FileIDs: []string{"f1", "f2"}, BestFileID: "f1", BestFetchURL: "u"}
+	job := IndexJob{LineHash: "h1", ReleaseID: "r", FileIDs: []string{"f1", "f2"}, BestFileID: "f1", BestFetchURL: "u", BestSha1: "s1"}
 	require.NoError(t, s.FinishMetadata(ctx, "k1", "created", job))
 	st, _ = s.LineState(ctx, "h1")
 	assert.Equal(t, LineIndexing, st)
@@ -228,4 +229,36 @@ func TestRun_Limit(t *testing.T) {
 	c := &counters{}
 	require.NoError(t, runMetadata(context.Background(), cfg, testDeps(newFakeFatcat(), &fakeFetcher{}), openTestState(t), nil, c, make(chan struct{}, 1)))
 	assert.EqualValues(t, 2, c.read.Load())
+}
+
+// A state DB from before best_sha1 existed gains the column on open, and its
+// queued jobs come out with an empty sha1 (meaning: fetch from wayback).
+func TestStateDB_AddsBestSha1ToOldDB(t *testing.T) {
+	ctx := context.Background()
+	path := filepath.Join(t.TempDir(), "state.db")
+	old, err := sql.Open("sqlite", "file:"+path)
+	require.NoError(t, err)
+	_, err = old.Exec(`CREATE TABLE index_jobs (
+		hash TEXT PRIMARY KEY, release_id TEXT NOT NULL, file_ids TEXT NOT NULL,
+		best_file_id TEXT NOT NULL, best_fetch_url TEXT NOT NULL, state TEXT NOT NULL,
+		attempts INTEGER NOT NULL DEFAULT 0, not_before INTEGER NOT NULL DEFAULT 0,
+		last_error TEXT, updated INTEGER NOT NULL);
+		INSERT INTO index_jobs (hash, release_id, file_ids, best_file_id, best_fetch_url, state, updated)
+		VALUES ('h', 'r', '["f"]', 'f', 'u', 'pending', 0);`)
+	require.NoError(t, err)
+	require.NoError(t, old.Close())
+
+	for range 2 { // and opening again is a no-op
+		s, err := OpenStateDB(path)
+		require.NoError(t, err)
+		require.NoError(t, s.Close())
+	}
+	s, err := OpenStateDB(path)
+	require.NoError(t, err)
+	defer s.Close()
+	jobs, err := s.ClaimJobs(ctx, 10)
+	require.NoError(t, err)
+	require.Len(t, jobs, 1)
+	assert.Equal(t, "", jobs[0].BestSha1)
+	assert.Equal(t, "u", jobs[0].BestFetchURL)
 }

@@ -3,6 +3,8 @@ package etd
 import (
 	"context"
 	"fmt"
+	"io"
+	"os"
 	"slices"
 	"strings"
 
@@ -18,6 +20,11 @@ type lineDeps struct {
 	Source    string
 	Threshold float64
 	DryRun    bool
+	// Blobs, when set, receives every PDF the line downloads, so the index
+	// stage never goes back to wayback for it. SpoolDir holds each download
+	// while it is hashed (os.TempDir when empty).
+	Blobs    BlobStore
+	SpoolDir string
 	// Locks keeps concurrent lines that share an ID or a PDF from racing each
 	// other between lookup and create. Nil locks nothing.
 	Locks *keyedLocks
@@ -38,7 +45,8 @@ type pdfRef struct {
 	sums Checksums
 	// waybackURLs are the replay URLs to put on the file.
 	waybackURLs []string
-	// fetchURL is the raw-bytes URL to fetch it by again, for indexing.
+	// fetchURL is the raw-bytes URL to fetch it by again, for indexing when
+	// the blob store does not have it.
 	fetchURL string
 	// existing is fc2's file with this sha1, if there is one.
 	existing *fatcat2.File
@@ -110,7 +118,18 @@ func processLine(ctx context.Context, d lineDeps, hash string, rec Record) (line
 	var fetchFailures []string
 	for _, e := range entries {
 		var p *pdfRef
-		if f, ok := knownURL[e.WaybackURL]; ok && e.Exact {
+		f, ok := knownURL[e.WaybackURL]
+		if ok && e.Exact {
+			// Known to fatcat, but the index stage reads PDFs from the blob
+			// store; one that is not there yet is downloaded below like any
+			// other, rather than leaving the wayback wait to an index worker.
+			stored, err := d.stored(ctx, f.Sha1)
+			if err != nil {
+				return lineResult{}, err
+			}
+			ok = stored
+		}
+		if ok && e.Exact {
 			p = &pdfRef{
 				sums:        Checksums{Size: f.Size, Sha1: f.Sha1, Sha256: f.Sha256, Md5: f.Md5, WaybackURL: e.WaybackURL},
 				waybackURLs: []string{e.WaybackURL},
@@ -118,7 +137,7 @@ func processLine(ctx context.Context, d lineDeps, hash string, rec Record) (line
 				existing:    f,
 			}
 		} else {
-			sums, err := d.Fetch.Checksums(ctx, e.FetchURL)
+			sums, err := d.download(ctx, e.FetchURL, bySha)
 			if isPermanent(err) {
 				fetchFailures = append(fetchFailures, fmt.Sprintf("%s: %s", e.FetchURL, err))
 				continue
@@ -173,20 +192,21 @@ func processLine(ctx context.Context, d lineDeps, hash string, rec Record) (line
 		p.existing = &f
 	}
 
-	if rid == nil {
-		matched, score, mismatch, err := matchBySha1(d, rec.Title, pdfs)
-		if err != nil {
-			return lineResult{}, err
-		}
-		oc.Score = score
-		if mismatch != "" {
-			// Decision 4: the PDF is in fatcat as something else. Write nothing
-			// and leave the line for a human or a later run.
-			return verdict(LineSkipped, StatusMismatch, mismatch)
-		}
-		if matched != nil {
-			rid, status = matched, StatusMatchSha
-		}
+	// Decision 4 holds whether or not an ID matched: a PDF that fatcat
+	// already has as a different work is not linked to this one. Without
+	// this, two records whose links serve the same bytes (seen at USP) put
+	// one thesis's PDF on both releases.
+	matched, score, mismatch, err := matchBySha1(d, rec.Title, pdfs, rid)
+	if err != nil {
+		return lineResult{}, err
+	}
+	oc.Score = score
+	if mismatch != "" {
+		// Write nothing and leave the line for a human or a later run.
+		return verdict(LineSkipped, StatusMismatch, mismatch)
+	}
+	if rid == nil && matched != nil {
+		rid, status = matched, StatusMatchSha
 	}
 	if rid == nil && strings.TrimSpace(rec.Title) == "" {
 		return verdict(LineRejected, StatusReject, "no title, and nothing in fatcat to attach to")
@@ -264,6 +284,7 @@ func processLine(ctx context.Context, d lineDeps, hash string, rec Record) (line
 			FileIDs:      fileIDs,
 			BestFileID:   fileIDs[0],
 			BestFetchURL: pdfs[0].fetchURL,
+			BestSha1:     pdfs[0].sums.Sha1,
 		},
 	}, nil
 }
@@ -274,7 +295,11 @@ func processLine(ctx context.Context, d lineDeps, hash string, rec Record) (line
 // belongs only to releases with dissimilar titles makes the whole line a
 // mismatch, reported as a non-empty mismatch string. score is the best title
 // similarity seen, or -1 if no comparison was made.
-func matchBySha1(d lineDeps, title string, pdfs []*pdfRef) (match *uuid.UUID, score float64, mismatch string, err error) {
+//
+// idMatch is the release the line matched by external ID, if any. A file
+// already linked to it was settled earlier and is not judged again; for the
+// rest it is left out of the comparison, which is only about other releases.
+func matchBySha1(d lineDeps, title string, pdfs []*pdfRef, idMatch *uuid.UUID) (match *uuid.UUID, score float64, mismatch string, err error) {
 	score = -1
 	var mismatches []string
 	for _, p := range pdfs {
@@ -287,6 +312,11 @@ func matchBySha1(d lineDeps, title string, pdfs []*pdfRef) (match *uuid.UUID, sc
 			rels, err = d.FC.FileReleases(p.existing.ID)
 			if err != nil {
 				return nil, score, "", fmt.Errorf("releases for file %s: %w", p.existing.ID, err)
+			}
+		}
+		if idMatch != nil {
+			if slices.ContainsFunc(rels, func(r fatcat2.Release) bool { return r.ID == *idMatch }) {
+				continue
 			}
 		}
 		if len(rels) == 0 {
@@ -396,4 +426,49 @@ func attachFile(d lineDeps, rel fatcat2.Release, p *pdfRef) (uuid.UUID, string, 
 		}
 	}
 	return f.ID, "linked file", nil
+}
+
+// download fetches and checksums one PDF and, with a blob store, stores its
+// bytes under its sha1 -- unless an earlier entry of this line was the same PDF.
+// stored reports whether the blob store already has the PDF. With no store
+// (a dry run) there is nowhere to put it, so it counts as stored.
+func (d lineDeps) stored(ctx context.Context, sha1hex string) (bool, error) {
+	if d.Blobs == nil {
+		return true, nil
+	}
+	if len(sha1hex) != 40 {
+		return false, nil // a file without a usable sha1: fetch and see
+	}
+	has, err := d.Blobs.Has(ctx, sha1hex)
+	if err != nil {
+		return false, fmt.Errorf("check stored pdf %s: %w", sha1hex, err)
+	}
+	return has, nil
+}
+
+func (d lineDeps) download(ctx context.Context, fetchURL string, seen map[string]*pdfRef) (Checksums, error) {
+	if d.Blobs == nil {
+		return d.Fetch.Checksums(ctx, fetchURL, io.Discard)
+	}
+	f, err := os.CreateTemp(d.SpoolDir, "etd-*.pdf")
+	if err != nil {
+		return Checksums{}, fmt.Errorf("spool file: %w", err)
+	}
+	defer os.Remove(f.Name())
+	defer f.Close()
+
+	sums, err := d.Fetch.Checksums(ctx, fetchURL, f)
+	if err != nil {
+		return sums, err
+	}
+	if _, dup := seen[sums.Sha1]; dup {
+		return sums, nil
+	}
+	if _, err := f.Seek(0, io.SeekStart); err != nil {
+		return Checksums{}, fmt.Errorf("spool file: %w", err)
+	}
+	if err := d.Blobs.Put(ctx, sums.Sha1, f, int64(sums.Size)); err != nil {
+		return Checksums{}, fmt.Errorf("store pdf %s: %w", sums.Sha1, err)
+	}
+	return sums, nil
 }

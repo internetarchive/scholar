@@ -31,7 +31,8 @@ and get each into fatcat as a release with files, then into the search indices.
 For each line: look the record's DOI, handle and Wikidata QID up in fatcat; fetch
 each of its PDFs from wayback and look its sha1 up; then fill in the blanks of a
 release found either way (by sha1 only when the titles agree), or create one.
-Files get the wayback URL as a webarchive link.
+Files get the wayback URL as a webarchive link. Each PDF is downloaded once,
+here, and stored in seaweedfs under its sha1 for the index stage.
 
 Indexing (GROBID plus three ES indices) runs alongside in its own worker pool,
 fed from a durable queue in the state DB, so it never holds up fatcat writes.
@@ -52,6 +53,7 @@ where it stopped. Settings come from the [etd] config section; flags override.`,
 			MaxPDFBytes:            viper.GetInt64("etd.max_pdf_bytes"),
 			StateDB:                viper.GetString("etd.state_db"),
 			LogDir:                 viper.GetString("etd.log_dir"),
+			SpoolDir:               viper.GetString("etd.spool_dir"),
 			DryRun:                 dryRun,
 			IndexOnly:              indexOnly,
 			Limit:                  limit,

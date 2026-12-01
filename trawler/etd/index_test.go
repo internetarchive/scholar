@@ -2,6 +2,10 @@ package etd
 
 import (
 	"context"
+	"crypto/sha1"
+	"encoding/hex"
+	"errors"
+	"io"
 	"net/http"
 	"testing"
 	"time"
@@ -44,4 +48,52 @@ func TestProcessWhenFree(t *testing.T) {
 	_, err = esIndexer{processor: p, busyBackoff: ms}.processWhenFree(context.Background(), nil)
 	assert.Error(t, err)
 	assert.Equal(t, 1, p.calls, "only a 503 means busy")
+}
+
+func TestPdfBytes(t *testing.T) {
+	ctx := context.Background()
+	body := []byte("%PDF-1.4 from wayback")
+	sum := sha1.Sum(body)
+	bodySha := hex.EncodeToString(sum[:])
+
+	blobs := newFakeBlobs()
+	blobs.m["stored"] = []byte("%PDF-1.4 stored")
+	fe := &bytesFetcher{body: body}
+	x := esIndexer{blobs: blobs, fetch: fe}
+
+	bs, from, err := x.pdfBytes(ctx, IndexJob{BestSha1: "stored", BestFetchURL: "u"})
+	require.NoError(t, err)
+	assert.Equal(t, "seaweed", from)
+	assert.Equal(t, []byte("%PDF-1.4 stored"), bs)
+	assert.Zero(t, fe.calls, "a stored PDF never touches wayback")
+
+	// Missing from the store, or a job from before the store: wayback, then
+	// stored under the sha1 of what actually came back.
+	for _, sha := range []string{"missing", ""} {
+		bs, from, err = x.pdfBytes(ctx, IndexJob{BestSha1: sha, BestFetchURL: "u"})
+		require.NoError(t, err)
+		assert.Equal(t, "wayback", from)
+		assert.Equal(t, body, bs)
+		assert.Equal(t, body, blobs.m[bodySha])
+	}
+	assert.Equal(t, 2, fe.calls)
+
+	// A store that errors (rather than lacking the PDF) is the job's failure.
+	blobs.err = errors.New("seaweed down")
+	_, _, err = x.pdfBytes(ctx, IndexJob{BestSha1: "stored", BestFetchURL: "u"})
+	assert.ErrorContains(t, err, "seaweed down")
+}
+
+type bytesFetcher struct {
+	body  []byte
+	calls int
+}
+
+func (f *bytesFetcher) Checksums(context.Context, string, io.Writer) (Checksums, error) {
+	panic("not used")
+}
+
+func (f *bytesFetcher) Bytes(context.Context, string) ([]byte, error) {
+	f.calls++
+	return f.body, nil
 }

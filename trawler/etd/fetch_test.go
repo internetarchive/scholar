@@ -1,9 +1,11 @@
 package etd
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha1"
 	"encoding/hex"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"sync/atomic"
@@ -47,28 +49,30 @@ func TestWaybackFetcher(t *testing.T) {
 	f := testFetcher(1 << 20)
 
 	sum := sha1.Sum(pdfBody)
-	c, err := f.Checksums(ctx, srv.URL+"/redirect")
+	var got bytes.Buffer
+	c, err := f.Checksums(ctx, srv.URL+"/redirect", &got)
 	require.NoError(t, err)
+	assert.Equal(t, pdfBody, got.Bytes(), "the whole body, junk before the magic included, reaches the writer")
 	assert.Equal(t, hex.EncodeToString(sum[:]), c.Sha1)
 	assert.Equal(t, len(pdfBody), c.Size)
 	assert.Len(t, c.Sha256, 64)
 	assert.Len(t, c.Md5, 32)
 	assert.Equal(t, srv.URL+"/pdf", c.WaybackURL, "the URL the redirects landed on")
 
-	_, err = f.Checksums(ctx, srv.URL+"/html")
+	_, err = f.Checksums(ctx, srv.URL+"/html", io.Discard)
 	assert.True(t, isPermanent(err), "not a pdf is a verdict: %v", err)
-	_, err = f.Checksums(ctx, srv.URL+"/gone")
+	_, err = f.Checksums(ctx, srv.URL+"/gone", io.Discard)
 	assert.True(t, isPermanent(err), "a 404 is a verdict: %v", err)
 
-	c, err = f.Checksums(ctx, srv.URL+"/flaky")
+	c, err = f.Checksums(ctx, srv.URL+"/flaky", io.Discard)
 	require.NoError(t, err, "503s are retried")
 	assert.Equal(t, hex.EncodeToString(sum[:]), c.Sha1)
 
-	_, err = f.Checksums(ctx, srv.URL+"/down")
+	_, err = f.Checksums(ctx, srv.URL+"/down", io.Discard)
 	require.Error(t, err)
 	assert.False(t, isPermanent(err), "a 502 that never clears is worth retrying later")
 
-	_, err = testFetcher(5).Checksums(ctx, srv.URL+"/pdf")
+	_, err = testFetcher(5).Checksums(ctx, srv.URL+"/pdf", io.Discard)
 	assert.True(t, isPermanent(err), "oversized: %v", err)
 
 	bs, err := f.Bytes(ctx, srv.URL+"/pdf")

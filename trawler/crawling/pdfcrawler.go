@@ -31,10 +31,6 @@ type SPNError struct {
 	URL       string
 }
 
-// Error is on the pointer receiver, and every site returns &SPNError{}: Crawl
-// picks these out with errors.As against a *SPNError, which a value of the
-// type does not satisfy. Returning one by value compiles and then silently
-// never matches.
 func (e *SPNError) Error() string {
 	return fmt.Sprintf("SPN job %s failed for %q: %s: %q", e.JobID, e.URL, e.Message, e.StatusExt)
 }
@@ -43,7 +39,6 @@ type CdxNoRowsError struct {
 	URL string
 }
 
-// Error is on the pointer receiver; see SPNError.Error.
 func (e *CdxNoRowsError) Error() string {
 	return fmt.Sprintf("CDX query for '%s' returned errorless empty result set", e.URL)
 }
@@ -60,10 +55,6 @@ func (e BlockedError) Error() string {
 
 // SPNBusyError reports that SPN had no capture session to give us, so the
 // crawl never started.
-//
-// It is deliberately not a verdict on the URL: nothing was learned about it,
-// nothing was archived, and it should be tried again rather than recorded as
-// a failure. Only a crawler with DeferWhenSPNBusy set ever returns it.
 type SPNBusyError struct {
 	URL string
 	// Reason is which way SPN said no: "no-sessions" when the account is at

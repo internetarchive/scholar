@@ -69,6 +69,8 @@ func init() {
 
 	cobra.OnInitialize(initConfig)
 
+	fccmd.Version = version
+
 	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "", "config file override")
 
 	rootCmd.AddCommand(fccmd.Cmd)

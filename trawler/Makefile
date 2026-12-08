@@ -25,6 +25,23 @@ trawler: main.go
 test:
 	go test -short -v -cover ./...
 
+# Tests that need a real Postgres (currently fcdump's). Starts a throwaway
+# postgres:17 in podman, runs the tests against it, and removes it.
+TEST_PG_NAME := trawler-test-pg
+TEST_PG_PORT := 55432
+
+.PHONY: test-db
+test-db:
+	podman run -d --rm --name $(TEST_PG_NAME) -e POSTGRES_PASSWORD=test \
+		-p 127.0.0.1:$(TEST_PG_PORT):5432 docker.io/library/postgres:17
+	trap 'podman stop $(TEST_PG_NAME) >/dev/null' EXIT; \
+	for i in $$(seq 30); do \
+		podman exec $(TEST_PG_NAME) pg_isready -U postgres -h 127.0.0.1 >/dev/null 2>&1 && break; \
+		sleep 1; \
+	done; \
+	FCDUMP_TEST_DSN="postgres://postgres:test@127.0.0.1:$(TEST_PG_PORT)/postgres?sslmode=disable" \
+		go test -v -race -count=1 -run DB ./fcdump/
+
 .PHONY: cover
 cover:
 	go test -v -coverprofile=coverage.out -cover ./...

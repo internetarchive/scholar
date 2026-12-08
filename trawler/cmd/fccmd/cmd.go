@@ -14,7 +14,7 @@ import (
 
 var Cmd = &cobra.Command{
 	Use:   "fc",
-	Short: "Interact with the fatcat2 API",
+	Short: "Interact with fatcat2 (via its API, or its database for dump)",
 }
 
 var entityType string

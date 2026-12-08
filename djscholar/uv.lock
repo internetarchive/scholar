@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 
 [[package]]
@@ -31,11 +31,11 @@ wheels = [
 
 [[package]]
 name = "certifi"
-version = "2025.1.31"
+version = "2026.11.20"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/certifi/2025.1.31/certifi-2025.1.31.tar.gz", hash = "sha256:3d5da6925056f6f18f119200434a4780a94263f10d1c21d032a6f6b2baa20651" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/certifi/2026.11.20/certifi-2026.11.20.tar.gz", hash = "sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/certifi/2025.1.31/certifi-2025.1.31-py3-none-any.whl", hash = "sha256:ca78db4565a652026a4db2bcdf68f2fb589ea80d0be70e03929ed730746b84fe" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/certifi/2026.11.20/certifi-2026.11.20-py3-none-any.whl", hash = "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f" },
 ]
 
 [[package]]
@@ -109,16 +109,16 @@ wheels = [
 
 [[package]]
 name = "django"
-version = "5.1.5"
+version = "5.2.20"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
 dependencies = [
     { name = "asgiref" },
     { name = "sqlparse" },
     { name = "tzdata", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django/5.1.5/Django-5.1.5.tar.gz", hash = "sha256:19bbca786df50b9eca23cee79d495facf55c8f5c54c529d9bf1fe7b5ea086af3" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django/5.2.20/django-5.2.20.tar.gz", hash = "sha256:37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django/5.1.5/Django-5.1.5-py3-none-any.whl", hash = "sha256:c46eb936111fffe6ec4bc9930035524a8be98ec2f74d8a0ff351226a3e52f459" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django/5.2.20/django-5.2.20-py3-none-any.whl", hash = "sha256:3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0" },
 ]
 
 [[package]]
@@ -149,18 +149,17 @@ wheels = [
 
 [[package]]
 name = "django-stubs"
-version = "5.1.2"
+version = "5.2.9"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
 dependencies = [
-    { name = "asgiref" },
     { name = "django" },
     { name = "django-stubs-ext" },
     { name = "types-pyyaml" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django-stubs/5.1.2/django_stubs-5.1.2.tar.gz", hash = "sha256:a0fcb3659bab46a6d835cc2d9bff3fc29c36ccea41a10e8b1930427bc0f9f0df" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django-stubs/5.2.9/django_stubs-5.2.9.tar.gz", hash = "sha256:c192257120b08785cfe6f2f1c91f1797aceae8e9daa689c336e52c91e8f6a493" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django-stubs/5.1.2/django_stubs-5.1.2-py3-none-any.whl", hash = "sha256:04ddc778faded6fb48468a8da9e98b8d12b9ba983faa648d37a73ebde0f024da" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django-stubs/5.2.9/django_stubs-5.2.9-py3-none-any.whl", hash = "sha256:2317a7130afdaa76f6ff7f623650d7f3bf1b6c86a60f95840e14e6ec6de1a7cd" },
 ]
 
 [package.optional-dependencies]
@@ -170,15 +169,15 @@ compatible-mypy = [
 
 [[package]]
 name = "django-stubs-ext"
-version = "5.1.2"
+version = "6.1.3"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
 dependencies = [
     { name = "django" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django-stubs-ext/5.1.2/django_stubs_ext-5.1.2.tar.gz", hash = "sha256:421c0c3025a68e3ab8e16f065fad9ba93335ecefe2dd92a0cff97a665680266c" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django-stubs-ext/6.1.3/django_stubs_ext-6.1.3.tar.gz", hash = "sha256:b6eda763b19f469a7baefc434b0a2bfea5cf5760be7c1cadc5d63a6f10f13091" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django-stubs-ext/5.1.2/django_stubs_ext-5.1.2-py3-none-any.whl", hash = "sha256:6c559214538d6a26f631ca638ddc3251a0a891d607de8ce01d23d3201ad8ad6c" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/django-stubs-ext/6.1.3/django_stubs_ext-6.1.3-py3-none-any.whl", hash = "sha256:ff528a9b42d8b44e84b6bc4c6256995d852ca66defc41ca76d91af0af37596dc" },
 ]
 
 [[package]]
@@ -217,7 +216,7 @@ dev = [
 requires-dist = [
     { name = "citeproc-py", specifier = "==0.9.0" },
     { name = "citeproc-py-styles", specifier = "==0.1.5" },
-    { name = "django", specifier = "==5.1.5" },
+    { name = "django", specifier = "==5.2.20" },
     { name = "django-altcha", specifier = "==1.0.0" },
     { name = "django-ninja", specifier = "==1.4.0" },
     { name = "elasticsearch", specifier = "==7.13.4" },
@@ -234,7 +233,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "django-stubs", extras = ["compatible-mypy"], specifier = "==5.1.2" },
+    { name = "django-stubs", extras = ["compatible-mypy"], specifier = "==5.2.*" },
     { name = "factory-boy", specifier = "==3.3.3" },
     { name = "mypy", specifier = "==1.14.1" },
     { name = "pytest-django", specifier = "==4.11.0" },
@@ -281,11 +280,11 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "3.18.0"
+version = "4.3.3"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/filelock/3.18.0/filelock-3.18.0.tar.gz", hash = "sha256:adbc88eabb99d2fec8c9c1b229b171f18afa655400173ddc653d5d01501fb9f2" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/filelock/4.3.3/filelock-4.3.3.tar.gz", hash = "sha256:91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/filelock/3.18.0/filelock-3.18.0-py3-none-any.whl", hash = "sha256:c401f4f8377c4464e6db25fff06205fd89bdd83b65eb0488ed1b160f780e21de" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/filelock/4.3.3/filelock-4.3.3-py3-none-any.whl", hash = "sha256:a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3" },
 ]
 
 [[package]]
@@ -349,11 +348,11 @@ wheels = [
 
 [[package]]
 name = "idna"
-version = "3.10"
+version = "3.21"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/idna/3.10/idna-3.10.tar.gz", hash = "sha256:12f65c9b470abda6dc35cf8e63cc574b1c52b11df2c86030af0ac09b01b13ea9" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/idna/3.21/idna-3.21.tar.gz", hash = "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/idna/3.10/idna-3.10-py3-none-any.whl", hash = "sha256:946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/idna/3.21/idna-3.21-py3-none-any.whl", hash = "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7" },
 ]
 
 [[package]]
@@ -391,64 +390,94 @@ wheels = [
 
 [[package]]
 name = "lxml"
-version = "6.0.2"
+version = "6.2.1"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2.tar.gz", hash = "sha256:cd79f3367bd74b317dda655dc8fcfa304d9eb6e4fb06b7168c5cf27f96e0cd62" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1.tar.gz", hash = "sha256:6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:9b33d21594afab46f37ae58dfadd06636f154923c4e8a4d754b0127554eb2e77" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:6c8963287d7a4c5c9a432ff487c52e9c5618667179c18a204bdedb27310f022f" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1941354d92699fb5ffe6ed7b32f9649e43c2feb4b97205f75866f7d21aa91452" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:bb2f6ca0ae2d983ded09357b84af659c954722bbf04dea98030064996d156048" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:eb2a12d704f180a902d7fa778c6d71f36ceb7b0d317f34cdc76a5d05aa1dd1df" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-manylinux_2_26_i686.manylinux_2_28_i686.whl", hash = "sha256:6ec0e3f745021bfed19c456647f0298d60a24c9ff86d9d051f52b509663feeb1" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:846ae9a12d54e368933b9759052d6206a9e8b250291109c48e350c1f1f49d916" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ef9266d2aa545d7374938fb5c484531ef5a2ec7f2d573e62f8ce722c735685fd" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-manylinux_2_31_armv7l.whl", hash = "sha256:4077b7c79f31755df33b795dc12119cb557a0106bfdab0d2c2d97bd3cf3dffa6" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:a7c5d5e5f1081955358533be077166ee97ed2571d6a66bdba6ec2f609a715d1a" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:8f8d0cbd0674ee89863a523e6994ac25fd5be9c8486acfc3e5ccea679bad2679" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-musllinux_1_2_armv7l.whl", hash = "sha256:2cbcbf6d6e924c28f04a43f3b6f6e272312a090f269eff68a2982e13e5d57659" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-musllinux_1_2_ppc64le.whl", hash = "sha256:dfb874cfa53340009af6bdd7e54ebc0d21012a60a4e65d927c2e477112e63484" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-musllinux_1_2_riscv64.whl", hash = "sha256:fb8dae0b6b8b7f9e96c26fdd8121522ce5de9bb5538010870bd538683d30e9a2" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:358d9adae670b63e95bc59747c72f4dc97c9ec58881d4627fe0120da0f90d314" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-win32.whl", hash = "sha256:e8cd2415f372e7e5a789d743d133ae474290a90b9023197fd78f32e2dc6873e2" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-win_amd64.whl", hash = "sha256:b30d46379644fbfc3ab81f8f82ae4de55179414651f110a1514f0b1f8f6cb2d7" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp313-cp313-win_arm64.whl", hash = "sha256:13dcecc9946dca97b11b7c40d29fba63b55ab4170d3c0cf8c0c164343b9bfdcf" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-macosx_10_13_universal2.whl", hash = "sha256:b0c732aa23de8f8aec23f4b580d1e52905ef468afb4abeafd3fec77042abb6fe" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-macosx_10_13_x86_64.whl", hash = "sha256:4468e3b83e10e0317a89a33d28f7aeba1caa4d1a6fd457d115dd4ffe90c5931d" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:abd44571493973bad4598a3be7e1d807ed45aa2adaf7ab92ab7c62609569b17d" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:370cd78d5855cfbffd57c422851f7d3864e6ae72d0da615fca4dad8c45d375a5" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:901e3b4219fa04ef766885fb40fa516a71662a4c61b80c94d25336b4934b71c0" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-manylinux_2_26_i686.manylinux_2_28_i686.whl", hash = "sha256:a4bf42d2e4cf52c28cc1812d62426b9503cdb0c87a6de81442626aa7d69707ba" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:b2c7fdaa4d7c3d886a42534adec7cfac73860b89b4e5298752f60aa5984641a0" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:98a5e1660dc7de2200b00d53fa00bcd3c35a3608c305d45a7bbcaf29fa16e83d" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-manylinux_2_31_armv7l.whl", hash = "sha256:dc051506c30b609238d79eda75ee9cab3e520570ec8219844a72a46020901e37" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:8799481bbdd212470d17513a54d568f44416db01250f49449647b5ab5b5dccb9" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:9261bb77c2dab42f3ecd9103951aeca2c40277701eb7e912c545c1b16e0e4917" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-musllinux_1_2_armv7l.whl", hash = "sha256:65ac4a01aba353cfa6d5725b95d7aed6356ddc0a3cd734de00124d285b04b64f" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-musllinux_1_2_ppc64le.whl", hash = "sha256:b22a07cbb82fea98f8a2fd814f3d1811ff9ed76d0fc6abc84eb21527596e7cc8" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-musllinux_1_2_riscv64.whl", hash = "sha256:d759cdd7f3e055d6bc8d9bec3ad905227b2e4c785dc16c372eb5b5e83123f48a" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:945da35a48d193d27c188037a05fec5492937f66fb1958c24fc761fb9d40d43c" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-win32.whl", hash = "sha256:be3aaa60da67e6153eb15715cc2e19091af5dc75faef8b8a585aea372507384b" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-win_amd64.whl", hash = "sha256:fa25afbadead523f7001caf0c2382afd272c315a033a7b06336da2637d92d6ed" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314-win_arm64.whl", hash = "sha256:063eccf89df5b24e361b123e257e437f9e9878f425ee9aae3144c77faf6da6d8" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-macosx_10_13_universal2.whl", hash = "sha256:6162a86d86893d63084faaf4ff937b3daea233e3682fb4474db07395794fa80d" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-macosx_10_13_x86_64.whl", hash = "sha256:414aaa94e974e23a3e92e7ca5b97d10c0cf37b6481f50911032c69eeb3991bba" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:48461bd21625458dd01e14e2c38dd0aea69addc3c4f960c30d9f59d7f93be601" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:25fcc59afc57d527cfc78a58f40ab4c9b8fd096a9a3f964d2781ffb6eb33f4ed" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5179c60288204e6ddde3f774a93350177e08876eaf3ab78aa3a3649d43eb7d37" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-manylinux_2_26_i686.manylinux_2_28_i686.whl", hash = "sha256:967aab75434de148ec80597b75062d8123cadf2943fb4281f385141e18b21338" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:d100fcc8930d697c6561156c6810ab4a508fb264c8b6779e6e61e2ed5e7558f9" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2ca59e7e13e5981175b8b3e4ab84d7da57993eeff53c07764dcebda0d0e64ecd" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-manylinux_2_31_armv7l.whl", hash = "sha256:957448ac63a42e2e49531b9d6c0fa449a1970dbc32467aaad46f11545be9af1d" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:b7fc49c37f1786284b12af63152fe1d0990722497e2d5817acfe7a877522f9a9" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:e19e0643cc936a22e837f79d01a550678da8377d7d801a14487c10c34ee49c7e" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-musllinux_1_2_armv7l.whl", hash = "sha256:1db01e5cf14345628e0cbe71067204db658e2fb8e51e7f33631f5f4735fefd8d" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-musllinux_1_2_ppc64le.whl", hash = "sha256:875c6b5ab39ad5291588aed6925fac99d0097af0dd62f33c7b43736043d4a2ec" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-musllinux_1_2_riscv64.whl", hash = "sha256:cdcbed9ad19da81c480dfd6dd161886db6096083c9938ead313d94b30aadf272" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:80dadc234ebc532e09be1975ff538d154a7fa61ea5031c03d25178855544728f" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-win32.whl", hash = "sha256:da08e7bb297b04e893d91087df19638dc7a6bb858a954b0cc2b9f5053c922312" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-win_amd64.whl", hash = "sha256:252a22982dca42f6155125ac76d3432e548a7625d56f5a273ee78a5057216eca" },
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.0.2/lxml-6.0.2-cp314-cp314t-win_arm64.whl", hash = "sha256:bb4c1847b303835d89d785a18801a883436cdfd5dc3d62947f9c49e24f0f5a2c" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:759d057e3e59f5aace82069c7855016f5a0cb86e2fef517db1e64492efcd4bed" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:037c8cf26067d6be2cd4c43eed07b32fe8e3dc3b110ecc94500671f1b290750e" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:733a303e951317f7219a790ee840b5dc944113ebc099712fb4ca8a1205c66c08" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:e4f933b8cd9364790f72a2492e67d3b72eb41ec551d2833ba08b3d6473b28f71" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:de96dab65e791fbd271c937ef5d007dc8993e9c777d693a23bbefc803514ca84" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:20ca486ee432d7c9a76a0d47a3057897ec90d745b7c2ee17df303aeb99e49f48" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:81307344fdc473cb0755f9162dde016dee27eb33de29066b87c35a2c4b6cc169" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-manylinux_2_28_i686.whl", hash = "sha256:87eb49b6b621fece40f1a91ae2538c8098f822976963755c032ac4f7e0cc72aa" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-manylinux_2_31_armv7l.whl", hash = "sha256:71243e493659f7cda05383d06503db40c9318d382450b3bd99b61f0b9043441d" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:7332aa26ba021e9278466bd61b2d543efed7baf199e74ffba96d37e76f29b422" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:cd9523246b15ecc0319a0ee469d23ead2d399117532701e266fb1c9ae9badad8" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-musllinux_1_2_armv7l.whl", hash = "sha256:fb976a198b1dafead96d48569c85f70be86d15cbb9ae7db086b6ce3c10a99e4c" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-musllinux_1_2_ppc64le.whl", hash = "sha256:3bff990b83c45dd1f81d2d2fdffc5a6dad67aea388453cba472290c6ca283756" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-musllinux_1_2_riscv64.whl", hash = "sha256:c19a36b57de2c9708fd9da1f9365b1956d8bdb3520aa2c1040c375894169b053" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:2a111450235b6519cb0e27c1d2507f048b607a32c4eb5fd2861094c63e9c21d4" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-win32.whl", hash = "sha256:d54ba3ba23f35f71d555214dcd1e41efce9ce213dba01140d5b47f76739c0b5e" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-win_amd64.whl", hash = "sha256:312dcab1b25318de631490c7ba849bf4fcaa93715a3f79ac1ef05c4f2835a368" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-win_arm64.whl", hash = "sha256:5b432241fc61f00e72593a8c7395d571d43c5bf10057875925e53086f6e6df14" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:5358dd5661a33aaf60022f2a2367d9296a788f3f2e2560dbcdbefb6d88fefbd3" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:3de54f9eaf79dc7d774ea0398c2c49eb5ee77931ad4436e12c64243a002348a6" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:3a7e247ea1de4ee823899ed22bc9d3b773f85db0ba824be673faee1edaa09ad7" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:585fc40de519e0c54dc0cb6f187cbfe73668b81bd1c9a42e7210437b6bb4fe7e" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:669ca70d038a5a1b0733b69ec19b8fc6b56e349ae1565d0ece59aedc1b8200e9" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:446156223c073d17df2ba0b3b9c4c06af8b4b1b7592a9e5d8fae26d3e5c0177f" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2f42f649a9d5939a73f2a09da4fce97f18f4017a7c54e07f14dcda3e710550a8" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-manylinux_2_28_i686.whl", hash = "sha256:db1b01156746743f9cfbe031ddc21e9eaaebfd558a920dd75ca839caf3e269a5" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-manylinux_2_31_armv7l.whl", hash = "sha256:cc4a4660a217655059c0ca562985081772f2f661d7064c13ddcf0f00453273e5" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:7cfc60b7690f1d3315f4265619ddc6de4bea7f4667e87b75f213d001faabb90c" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:0af444aa07ae84395a931dbc4f4ce65134817c1ac4f6cd4e3a5c0dcfabf0569f" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-musllinux_1_2_armv7l.whl", hash = "sha256:062f55d5e4913b44b5dbd45bc407f8c64d9ee97d38815cd2c28cafdf4efcb7e3" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-musllinux_1_2_ppc64le.whl", hash = "sha256:99cb9c3c456bc1a860ef937fb3c2344739085c6e407b9a7d9ceaf42a723deb97" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-musllinux_1_2_riscv64.whl", hash = "sha256:d09746f437b3219e68497fb20311635787fce8e4911ff80b4fc59e56de81bc71" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:85566b38fbf969f686bb8fe8dcc8be6f6d5287a6a4a76d130c14f3d09684b00a" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-win32.whl", hash = "sha256:2834965e0ab23690afb7950799ed243b043556c1914b19051079dff04cf0fc2a" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-win_amd64.whl", hash = "sha256:4507e3c6e0586c7d26aae76afe0c397a438f428ec8b9924ed60b2a482b6c24c7" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314-win_arm64.whl", hash = "sha256:a7c3045e758e57f9a454bfeb3ac74245749f5c95c108442c0825321fdaae56d9" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-macosx_10_15_universal2.whl", hash = "sha256:fb38b2432ba2f9d595270b3187e15db6e5d7d19d3d6ec98ab3e6648f083ec772" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:b37b7063a41d2474b52414d564f31c68d1a87eb57dc22ea06699d6206d9e884c" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8acd2a7e7649a44d400e3f308b0f83ad7fe1091b1a7f49df13029f1642587649" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:4322c4f858cca5a0ab6c4783e41261ff95513aae0b04b99e51352a0ad514a8d5" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e33325b87fb08ca9b5b0da27dd086d2874b80b7e9d9d44e4d6a9dda9767102fd" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:f9fc1b67d7edd10e077689150785bb18a068eed11d700f52cf7fdc1279ce7917" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:140fe591f64236a56d043f6fb890827e997d437a5be2aa75492b29640ef26c13" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-manylinux_2_28_i686.whl", hash = "sha256:e36d10c7e295b7a1e4bdaf522d54e571ac1d2f8f1105a25fb4d17d9bf025c343" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-manylinux_2_31_armv7l.whl", hash = "sha256:8bafc9836e80cc2117ee955609039bab11df0bd572a212a1baf49edd296cc880" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:457d22cf82865bbe30137cf53e3914330f7f20a46a5255c621c0b3d883eff5c5" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:03208ce61adece89b583a81e2ad3b87d8b3df6a716452bdbac7fb14281d16295" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-musllinux_1_2_armv7l.whl", hash = "sha256:d50726531dfe4f9bcd7326cdafeba47ceef8f012e580dfa8bdc8b0baafb298df" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-musllinux_1_2_ppc64le.whl", hash = "sha256:8b8ccee790c2b5dda1759827a2b903d2039bdec40ef5f605216493fa6535c3ba" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-musllinux_1_2_riscv64.whl", hash = "sha256:d2e060535f447de38f89445d7b25620dc203229155f2791e91ed883a06cbee7c" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:8d809a4762cc02059fa7917c7e79bb97fba54dc4d81df647e1d49594cdba4807" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-win32.whl", hash = "sha256:eb13891b69cc9c9af4fa6c4ec2dff69f0b705b2732d28830c91a581a3b05a0c1" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-win_amd64.whl", hash = "sha256:312d704582549a616bc43d49b8a9a8414678784bcbf265146590a1f8bb89c633" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp314-cp314t-win_arm64.whl", hash = "sha256:96006fc4ce76790f8d3c40a1a2ea7b5a3238ba7233ad17540460452c65720358" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:0089840a7c503e21c0aa8d460ab2c92086c54205bf2ff77007d14cf14a812c1c" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:4646f07150cb676dd5a9f7fec671f0329322a692304e67b3a95252df1b63b963" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:bb33394557b99eba5fad3e327d72dbd8bc9d642deb1bdeab8d430d0b84dc1100" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:ee0f911f230ed0d1f154d7b38531822a91a8e7b9340942763db5a2ef682eca2f" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:9f4fe2fb17a8b30475501a6aa42857c6501127d3ff8c74b7d8b20708e6f973ba" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-manylinux_2_31_armv7l.whl", hash = "sha256:54487e6e1a845ebdde1750a586aaf9aa526933fc7fc6b043888701f29dac8c84" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:12e4b547f952feaea1e407c887e16c48affbe412f1682814df53567454db938e" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:1837d95673d2d5dffef4319cc83cc51afe894112bd71b3ca0f7a6ad161fccf28" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-musllinux_1_2_armv7l.whl", hash = "sha256:1fa0dbef16a71e8d91984819c99cd31e041b67d99f12554fc5fcd86e1e1b3a28" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-musllinux_1_2_ppc64le.whl", hash = "sha256:6578fbc9830fee36237ce91574cafd4b418063401b97994ba94ffe2e1fdf97ec" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-musllinux_1_2_riscv64.whl", hash = "sha256:b4c8f63f607275ea8c3f79722020501401ce7f28a5966de4f436047ab3a8c2dc" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:bbb934a26067b82a2561bd50919813b1f33d0541131a993c22e70e4a3bda8ae5" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-win32.whl", hash = "sha256:ba19cc408ca66b1a327824467579ec8c7daaa7f958846856d108bcdc5732030a" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-win_amd64.whl", hash = "sha256:504bf647f8ee612360e215b6d93d9cb3b3fd5b7f6816c43451eb911a6aa8fadd" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315-win_arm64.whl", hash = "sha256:23cb97add97ced6c79be6d6f396c09f94452d252247a15dfe439fdbb0d217fff" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-macosx_10_15_universal2.whl", hash = "sha256:409796362119f87842a4e1a6dee01e675f417031b142939a2c47fb8f2ff7b5e1" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:a957fd51bcd0ede6205e662d9efd26f71fb7f6ed41185c231c48f0b89543b17b" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:49b484440345a03929ff16bf58792e827d418c0b78131ac63e4319986e4f3d0f" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:877ba297ad7832e4e1e59f89b3057657f0d18a8bc18f18cf7f67868797e71f8e" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:6a9a6a7d82b926137bc4b489ebf5eeebef70e62ea26dd4d42e2198febc5d43c1" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-manylinux_2_31_armv7l.whl", hash = "sha256:5ab2995b5d255a976071f00d294d1f21040ca55534da640cdea637532f4e793c" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-manylinux_2_38_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:5fa3676f28b83f21d7612c3ba8a5e1815052184d3f4519f0407eb2f8bfded5dc" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:2a0a0245e2a4afad02a9d9bbbadf9ddba50576b179f046ead365fa3a626fa86c" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-musllinux_1_2_armv7l.whl", hash = "sha256:a7f3c48df7989f05bc8ae9fb1b1d0ceac0ad4b17e6964326ca1b745b30a945a0" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-musllinux_1_2_ppc64le.whl", hash = "sha256:d2985db7d8f5b6a1388d6aa4c1776f9d1f2addaf87ce4d639029fdedadde146a" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-musllinux_1_2_riscv64.whl", hash = "sha256:2316f424357b28593beb25fe4e380b44e6685982b7373905459de8707c05a206" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:1066024299ea5c65824f9e6f415e229fe499711fe09f8684c7471947f1f5edf5" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-win32.whl", hash = "sha256:eccf9096415ed2994bd0cca51e05e1d355ef800a716b500f9dfcd593dcc8cdd5" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-win_amd64.whl", hash = "sha256:60a0ad8056e931123cfac1852f31dd03f662984b978806f8265b89452d7d315b" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/lxml/6.2.1/lxml-6.2.1-cp315-cp315t-win_arm64.whl", hash = "sha256:5401478a4870d0542b5180a4474557b21ad515ec7fc63aa2cee8d6a346ce2dd3" },
 ]
 
 [[package]]
@@ -555,11 +584,11 @@ wheels = [
 
 [[package]]
 name = "pluggy"
-version = "1.5.0"
+version = "1.7.0"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pluggy/1.5.0/pluggy-1.5.0.tar.gz", hash = "sha256:2cffa88e94fdc978c4c574f15f9e59b7f4201d439195c3715ca9e2486f1d0cf1" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pluggy/1.7.0/pluggy-1.7.0.tar.gz", hash = "sha256:d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pluggy/1.5.0/pluggy-1.5.0-py3-none-any.whl", hash = "sha256:44e1ad92c8ca002de6377e165f3e0f1be63266ab4d554740532335b9d75ea669" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pluggy/1.7.0/pluggy-1.7.0-py3-none-any.whl", hash = "sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec" },
 ]
 
 [[package]]
@@ -658,18 +687,28 @@ wheels = [
 ]
 
 [[package]]
+name = "pygments"
+version = "2.21.0"
+source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pygments/2.21.0/pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c" }
+wheels = [
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pygments/2.21.0/pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9" },
+]
+
+[[package]]
 name = "pytest"
-version = "8.3.5"
+version = "9.2.0"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
 dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
+    { name = "pygments" },
 ]
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pytest/8.3.5/pytest-8.3.5.tar.gz", hash = "sha256:f4efe70cc14e511565ac476b57c279e12a855b11f48f212af1080ef2263d3845" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pytest/9.2.0/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pytest/8.3.5/pytest-8.3.5-py3-none-any.whl", hash = "sha256:c69214aa47deac29fad6c2a4f590b9c4a9fdb16a403176fe154b79c0b4d4d820" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/pytest/9.2.0/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588" },
 ]
 
 [[package]]
@@ -698,7 +737,7 @@ wheels = [
 
 [[package]]
 name = "requests"
-version = "2.32.3"
+version = "2.34.2"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
 dependencies = [
     { name = "certifi" },
@@ -706,9 +745,9 @@ dependencies = [
     { name = "idna" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/requests/2.32.3/requests-2.32.3.tar.gz", hash = "sha256:55365417734eb18255590a9ff9eb97e9e1da868d4ccd6402399eaf68af20a760" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/requests/2.34.2/requests-2.34.2.tar.gz", hash = "sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/requests/2.32.3/requests-2.32.3-py3-none-any.whl", hash = "sha256:70761cfe03c773ceb22aa2f671b4757976145175cdfca038c02654d061d6dcc6" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/requests/2.34.2/requests-2.34.2-py3-none-any.whl", hash = "sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0" },
 ]
 
 [[package]]
@@ -764,11 +803,11 @@ wheels = [
 
 [[package]]
 name = "setuptools"
-version = "80.9.0"
+version = "84.2.1"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/setuptools/80.9.0/setuptools-80.9.0.tar.gz", hash = "sha256:f36b47402ecde768dbfafc46e8e4207b4360c654f1f3bb84475f0a28628fb19c" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/setuptools/84.2.1/setuptools-84.2.1.tar.gz", hash = "sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/setuptools/80.9.0/setuptools-80.9.0-py3-none-any.whl", hash = "sha256:062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/setuptools/84.2.1/setuptools-84.2.1-py3-none-any.whl", hash = "sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2" },
 ]
 
 [[package]]
@@ -782,11 +821,11 @@ wheels = [
 
 [[package]]
 name = "sqlparse"
-version = "0.5.3"
+version = "0.6.1"
 source = { registry = "https://nexus.us.archive.org/repository/pypi-group/simple" }
-sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/sqlparse/0.5.3/sqlparse-0.5.3.tar.gz", hash = "sha256:09f67787f56a0b16ecdbde1bfc7f5d9c3371ca683cfeaa8e6ff60b4807ec9272" }
+sdist = { url = "https://nexus.us.archive.org/repository/pypi-group/packages/sqlparse/0.6.1/sqlparse-0.6.1.tar.gz", hash = "sha256:ca722573f848ff2d30e40ea30f53a104b7dea7635ea9285891263eb2c58fb6e7" }
 wheels = [
-    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/sqlparse/0.5.3/sqlparse-0.5.3-py3-none-any.whl", hash = "sha256:cf2196ed3418f3ba5de6af7e82c694a9fbdbfecccdfc72e281548517081f16ca" },
+    { url = "https://nexus.us.archive.org/repository/pypi-group/packages/sqlparse/0.6.1/sqlparse-0.6.1-py3-none-any.whl", hash = "sha256:3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f" },
 ]
 
 [[package]]
